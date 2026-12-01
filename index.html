@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오사카 가족 여행 3박 4일 플래너 (1/9 - 1/12)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard & Inter -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            900: '#881337',
+                        },
+                        osaka: {
+                            navy: '#1e293b',
+                            gold: '#d97706',
+                            cream: '#fafaf9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* 스크롤바 커스텀 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        /* 탭 전환 애니메이션 */
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col max-w-2xl mx-auto bg-white shadow-xl shadow-slate-200/60 border-x border-slate-100">
+
+    <!-- 상단 헤더 영역 -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-100 px-5 pt-5 pb-3">
+        <div class="flex items-center justify-between">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 text-xs font-bold bg-brand-50 text-brand-600 rounded-full border border-brand-100">3박 4일 가족여행</span>
+                    <span class="text-xs font-medium text-slate-400">성인 4명 (50대 부부 & 20대 딸 2)</span>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 tracking-tight">🇯🇵 오사카 · 아리마 · 나라</h1>
+            </div>
+            <button onclick="openInfoModal()" class="p-2.5 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-600 transition" title="항공 및 숙소 정보">
+                <i data-lucide="plane" class="w-5 h-5 text-brand-500"></i>
+            </button>
+        </div>
+
+        <!-- 메인 3개 페이지 네비게이션 탭 -->
+        <nav class="grid grid-cols-3 gap-2 mt-4 bg-slate-100 p-1 rounded-2xl">
+            <button onclick="switchPage('itinerary')" id="nav-itinerary" class="nav-btn flex items-center justify-center gap-1.5 py-2.5 text-sm font-bold rounded-xl bg-white text-brand-600 shadow-sm transition-all">
+                <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                <span>여행계획</span>
+            </button>
+            <button onclick="switchPage('checklist')" id="nav-checklist" class="nav-btn flex items-center justify-center gap-1.5 py-2.5 text-sm font-semibold rounded-xl text-slate-600 hover:text-slate-900 transition-all">
+                <i data-lucide="check-square" class="w-4 h-4"></i>
+                <span>체크리스트</span>
+            </button>
+            <button onclick="switchPage('budget')" id="nav-budget" class="nav-btn flex items-center justify-center gap-1.5 py-2.5 text-sm font-semibold rounded-xl text-slate-600 hover:text-slate-900 transition-all">
+                <i data-lucide="wallet" class="w-4 h-4"></i>
+                <span>예산관리</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="flex-1 px-5 py-5 pb-24 overflow-y-auto">
+
+        <!-- ========================================== -->
+        <!-- PAGE 1: 여행계획 (Itinerary)               -->
+        <!-- ========================================== -->
+        <section id="page-itinerary" class="page-section fade-in space-y-5">
+            
+            <!-- 핵심 예약 요약 카드 (항공 & 호텔) -->
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl p-4 shadow-md">
+                <div class="flex items-center justify-between text-xs text-slate-300 border-b border-slate-700 pb-2.5 mb-2.5">
+                    <span class="flex items-center gap-1.5 font-medium"><i data-lucide="hotel" class="w-3.5 h-3.5 text-amber-400"></i> 숙소: Cu 도톤보리 NO.2</span>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Cu+Dotonbori+No.2+Osaka" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline flex items-center gap-0.5 font-semibold">
+                        지도보기 <i data-lucide="external-link" class="w-3 h-3"></i>
+                    </a>
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div class="bg-slate-800/80 rounded-xl p-2.5 border border-slate-700/60">
+                        <span class="text-slate-400 block mb-0.5">출발 (1/9 목)</span>
+                        <p class="font-bold text-sm text-white">대구 16:55 → 간사이 18:55</p>
+                    </div>
+                    <div class="bg-slate-800/80 rounded-xl p-2.5 border border-slate-700/60">
+                        <span class="text-slate-400 block mb-0.5">귀국 (1/12 일)</span>
+                        <p class="font-bold text-sm text-white">간사이 19:20 → 대구 20:55</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 일자 선택 필터 버튼 -->
+            <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+                <button onclick="selectDay(1)" id="day-btn-1" class="day-tab flex-1 min-w-[76px] py-2.5 px-3 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-700 font-bold text-center transition">
+                    <span class="block text-[11px] opacity-80">1월 9일</span>
+                    <span class="text-sm">DAY 1</span>
+                </button>
+                <button onclick="selectDay(2)" id="day-btn-2" class="day-tab flex-1 min-w-[76px] py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 font-semibold text-center hover:bg-slate-50 transition">
+                    <span class="block text-[11px] opacity-70">1월 10일</span>
+                    <span class="text-sm">DAY 2</span>
+                </button>
+                <button onclick="selectDay(3)" id="day-btn-3" class="day-tab flex-1 min-w-[76px] py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 font-semibold text-center hover:bg-slate-50 transition">
+                    <span class="block text-[11px] opacity-70">1월 11일</span>
+                    <span class="text-sm">DAY 3</span>
+                </button>
+                <button onclick="selectDay(4)" id="day-btn-4" class="day-tab flex-1 min-w-[76px] py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 font-semibold text-center hover:bg-slate-50 transition">
+                    <span class="block text-[11px] opacity-70">1월 12일</span>
+                    <span class="text-sm">DAY 4</span>
+                </button>
+            </div>
+
+            <!-- 선택된 일차 타임라인 컨테이너 -->
+            <div id="itinerary-content" class="space-y-4">
+                <!-- JS로 동적 렌더링 -->
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 2: 체크리스트 (Checklist)             -->
+        <!-- ========================================== -->
+        <section id="page-checklist" class="page-section hidden fade-in space-y-5">
+            <!-- 진행률 상단 바 -->
+            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-bold text-slate-800">여행 준비물 완료율</span>
+                    <span id="checklist-progress-text" class="text-sm font-extrabold text-brand-600">0% (0/0)</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                    <div id="checklist-progress-bar" class="bg-brand-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <p class="text-xs text-slate-500 mt-2">💡 1월 오사카·아리마 온천은 쌀쌀하니 50대 부모님을 위한 보온용품(핫팩, 경량패딩)을 꼭 챙겨주세요.</p>
+            </div>
+
+            <!-- 새 항목 추가 폼 -->
+            <form onsubmit="addChecklistItem(event)" class="flex gap-2">
+                <select id="new-item-category" class="bg-slate-100 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-700 focus:outline-none focus:border-brand-500">
+                    <option value="필수서류">필수서류</option>
+                    <option value="의류/온천">의류/온천</option>
+                    <option value="전자/상비약">전자/상비약</option>
+                    <option value="기타">기타</option>
+                </select>
+                <input type="text" id="new-item-text" placeholder="추가할 준비물 입력..." required class="flex-1 bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-500">
+                <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition flex items-center gap-1 shrink-0">
+                    <i data-lucide="plus" class="w-4 h-4"></i> 추가
+                </button>
+            </form>
+
+            <!-- 카테고리별 체크리스트 목록 -->
+            <div id="checklist-container" class="space-y-4">
+                <!-- JS 렌더링 -->
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 3: 예산 관리 (Budget)                 -->
+        <!-- ========================================== -->
+        <section id="page-budget" class="page-section hidden fade-in space-y-5">
+            <!-- 환율 설정 및 총 예산 요약 카드 -->
+            <div class="bg-gradient-to-br from-brand-600 to-rose-700 text-white rounded-2xl p-5 shadow-md">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-xs font-semibold bg-white/20 px-2.5 py-1 rounded-full">4인 가족 총 경비 현황</span>
+                    <div class="flex items-center gap-1.5 text-xs bg-black/20 px-2.5 py-1 rounded-lg">
+                        <span>100엔 =</span>
+                        <input type="number" id="exchange-rate" value="910" onchange="updateExchangeRate(this.value)" class="w-12 bg-transparent border-b border-white/60 text-center font-bold text-white focus:outline-none">
+                        <span>원</span>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 mt-2">
+                    <div>
+                        <span class="text-xs text-rose-100 block">총 지출 (엔화)</span>
+                        <p id="total-jpy" class="text-2xl font-extrabold tracking-tight mt-0.5">¥0</p>
+                    </div>
+                    <div class="border-l border-white/20 pl-4">
+                        <span class="text-xs text-rose-100 block">원화 환산 (약)</span>
+                        <p id="total-krw" class="text-2xl font-extrabold tracking-tight mt-0.5">0원</p>
+                    </div>
+                </div>
+                <div class="mt-3 pt-3 border-t border-white/15 flex justify-between text-xs text-rose-100">
+                    <span>1인당 평균 지출</span>
+                    <span id="per-person-krw" class="font-bold text-white">0원 (¥0)</span>
+                </div>
+            </div>
+
+            <!-- 지출 내역 추가 폼 -->
+            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+                <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-1.5">
+                    <i data-lucide="plus-circle" class="w-4 h-4 text-brand-600"></i> 경비 항목 추가
+                </h3>
+                <form onsubmit="addBudgetItem(event)" class="space-y-2.5">
+                    <div class="grid grid-cols-3 gap-2">
+                        <select id="budget-day" class="bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-700">
+                            <option value="사전예약">사전예약</option>
+                            <option value="DAY 1">DAY 1 (1/9)</option>
+                            <option value="DAY 2">DAY 2 (1/10)</option>
+                            <option value="DAY 3">DAY 3 (1/11)</option>
+                            <option value="DAY 4">DAY 4 (1/12)</option>
+                        </select>
+                        <select id="budget-cat" class="bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-700">
+                            <option value="식비/이자카야">식비/이자카야</option>
+                            <option value="교통/패스">교통/패스</option>
+                            <option value="관광/온천">관광/온천</option>
+                            <option value="쇼핑/기타">쇼핑/기타</option>
+                        </select>
+                        <input type="number" id="budget-amount" placeholder="금액 (엔 ¥)" required min="1" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:border-brand-500">
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="budget-title" placeholder="사용 내역 (예: 라피트 4인 왕복, 점심 식사)" required class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brand-500">
+                        <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-xl text-xs transition shrink-0">
+                            등록
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 지출 내역 리스트 -->
+            <div>
+                <div class="flex justify-between items-center mb-2.5">
+                    <h3 class="text-sm font-bold text-slate-800">상세 지출 내역</h3>
+                    <button onclick="resetDefaultBudget()" class="text-xs text-slate-400 hover:text-brand-600 underline">예상 예산 초기화</button>
+                </div>
+                <div id="budget-list" class="space-y-2.5">
+                    <!-- JS 렌더링 -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 하단 안내 배너 -->
+    <footer class="bg-slate-50 border-t border-slate-100 px-5 py-3 text-center text-[11px] text-slate-400">
+        즐거운 오사카 가족 여행 되세요! · 모든 데이터는 브라우저에 자동 저장됩니다.
+    </footer>
+
+    <!-- 항공/숙소 상세 모달 -->
+    <div id="info-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+                    <i data-lucide="info" class="w-5 h-5 text-brand-600"></i> 여행 기본 정보 요약
+                </h3>
+                <button onclick="closeInfoModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-sm text-slate-700">
+                <div class="bg-slate-50 p-3 rounded-xl space-y-1">
+                    <p class="font-bold text-slate-900">✈️ 항공 스케줄</p>
+                    <p>• 가는편: 1월 9일 대구(TAE) 16:55 출발 → 간사이(KIX) 18:55 도착</p>
+                    <p>• 오는편: 1월 12일 간사이(KIX) 19:20 출발 → 대구(TAE) 20:55 도착</p>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-xl space-y-1">
+                    <p class="font-bold text-slate-900">🏨 숙소 정보</p>
+                    <p>• 호텔명: <strong>Cu 도톤보리 NO.2</strong> (나가호리바시/도톤보리 인근)</p>
+                    <p>• 간사이공항에서 난카이 라피트 탑승 후 난바역 하차, 택시(기본요금 수준) 또는 도보 이동 편리</p>
+                </div>
+                <div class="bg-amber-50 p-3 rounded-xl border border-amber-100 space-y-1 text-amber-900">
+                    <p class="font-bold">👨‍👩‍👧‍👧 4인 가족 이동 팁</p>
+                    <p class="text-xs leading-relaxed">성인 4명 이동 시 도심 내 짧은 구간(숙소↔난바역 등)은 지하철 4명 요금과 택시 1대 요금이 비슷하므로 부모님 체력 안배를 위해 택시를 적극 활용하세요!</p>
+                </div>
+            </div>
+            <button onclick="closeInfoModal()" class="w-full py-2.5 bg-slate-900 text-white font-bold rounded-xl text-sm">확인</button>
+        </div>
+    </div>
+
+    <!-- JavaScript 로직 -->
+    <script>
+        // ==========================================
+        // 1. 3박 4일 상세 여행 데이터 (구글맵 URL 포함)
+        // ==========================================
+        const itineraryData = {
+            1: {
+                date: "1월 9일 (DAY 1)",
+                title: "오사카 도착 & 쇼와 레트로 이자카야의 밤",
+                subtitle: "간사이공항 입국 → 숙소 체크인 → 난바나카 저녁 및 도톤보리 산책",
+                events: [
+                    {
+                        time: "16:55 - 18:55",
+                        type: "이동",
+                        badgeColor: "bg-sky-100 text-sky-700",
+                        title: "대구국제공항 출발 → 오사카 간사이공항 도착",
+                        desc: "입국 수속 및 수하물 수령 후 난카이(Nankai)선 탑승장으로 이동 (라피트 특급열차 추천, 난바까지 약 38분 소요)",
+                        mapQuery: "Kansai International Airport"
+                    },
+                    {
+                        time: "20:00",
+                        type: "숙소",
+                        badgeColor: "bg-amber-100 text-amber-800",
+                        title: "Cu 도톤보리 NO.2 체크인",
+                        desc: "난바역 도착 후 짐이 많으므로 4인 가족 택시 이동 추천(약 5~7분). 체크인 및 짐 풀기",
+                        mapQuery: "Cu Dotonbori No.2 Osaka"
+                    },
+                    {
+                        time: "20:45",
+                        type: "저녁/이자카야",
+                        badgeColor: "bg-rose-100 text-rose-700",
+                        title: "Showa Romance Sakaba Nambanaka",
+                        desc: "복고풍 분위기가 매력적인 이자카야에서 첫날 밤 가족 건배! 꼬치구이, 가라아게, 생맥주 & 하이볼 즐기기",
+                        mapQuery: "Showa Romance Sakaba Nambanaka"
+                    },
+                    {
+                        time: "22:15",
+                        type: "관광",
+                        badgeColor: "bg-emerald-100 text-emerald-700",
+                        title: "도톤보리 글리코상 & 돈키호테 야간 산책",
+                        desc: "도톤보리 강변 야경 감상 및 첫날 필요한 간식/동전파스 등 가볍게 쇼핑 후 숙소 복귀",
+                        mapQuery: "Dotonbori Glico Sign"
+                    }
+                ]
+            },
+            2: {
+                date: "1월 10일 (DAY 2)",
+                title: "우메다 핵심 쇼핑 · 미식 · 황홀한 야경 전망대",
+                subtitle: "대중교통(미도스지선)으로 우메다 이동, 부모님과 딸 모두 만족하는 쇼핑 & 야경 코스",
+                events: [
+                    {
+                        time: "10:00",
+                        type: "이동",
+                        badgeColor: "bg-sky-100 text-sky-700",
+                        title: "우메다로 출발 (지하철 미도스지선)",
+                        desc: "숙소 인근 신사이바시역 또는 난바역에서 미도스지선 탑승 후 우메다역 하차 (약 10분 소요)",
+                        mapQuery: "Umeda Station Osaka"
+                    },
+                    {
+                        time: "10:30",
+                        type: "쇼핑",
+                        badgeColor: "bg-purple-100 text-purple-700",
+                        title: "한큐백화점 우메다 본점 & 루쿠아(LUCUA)",
+                        desc: "50대 부모님을 위한 명품/손수건/디저트관(한큐)과 20대 딸들을 위한 트렌디 편집샵(루쿠아) 동시 공략",
+                        mapQuery: "Hankyu Umeda Main Store"
+                    },
+                    {
+                        time: "12:30",
+                        type: "점심 추천",
+                        badgeColor: "bg-orange-100 text-orange-700",
+                        title: "추천 점심: 토요테이 (Toyotei) 한큐점 또는 카무쿠라 라멘",
+                        desc: "• 토요테이(한큐 12층): 은박지에 싸여 나오는 육즙 가득 함박스테이크와 통토마토 샐러드 (부모님·딸 모두 극찬)\n• 대안: 깔끔한 배추 육수의 '도톤보리 카무쿠라 루쿠아점'",
+                        mapQuery: "Grill Capital Touyoutei Hankyu Umeda"
+                    },
+                    {
+                        time: "14:30",
+                        type: "쇼핑/휴식",
+                        badgeColor: "bg-purple-100 text-purple-700",
+                        title: "그랜드 프론트 오사카 & 카페 티타임",
+                        desc: "쾌적하고 넓은 쇼핑몰 산책 후 킬페봉(과일타르트) 또는 하브스(크레이프 케이크)에서 달콤한 휴식",
+                        mapQuery: "Grand Front Osaka"
+                    },
+                    {
+                        time: "17:00",
+                        type: "전망대",
+                        badgeColor: "bg-indigo-100 text-indigo-700",
+                        title: "우메다 스카이빌딩 공중정원 전망대",
+                        desc: "일몰 시간대에 맞춰 방문하여 오사카 시내의 노을과 360도 파노라마 야경 감상 (주유패스/사전예매 활용)",
+                        mapQuery: "Umeda Sky Building"
+                    },
+                    {
+                        time: "19:00",
+                        type: "저녁 추천",
+                        badgeColor: "bg-orange-100 text-orange-700",
+                        title: "추천 저녁: 키지 (Kiji) 오코노미야키 또는 야키니쿠 리키마루",
+                        desc: "• 키지(스카이빌딩 지하 타키미코지): 오사카 현지 감성 가득한 오코노미야키 & 야키소바\n• 대안: 가족끼리 고기 굽기 좋은 '야키니쿠 리키마루 우메다점'",
+                        mapQuery: "Okonomiyaki Kiji Umeda Sky Building"
+                    },
+                    {
+                        time: "21:00",
+                        type: "이자카야 추천",
+                        badgeColor: "bg-rose-100 text-rose-700",
+                        title: "추천 이자카야: 로바타야키 이사리비 (Isaribi)",
+                        desc: "우메다에서 30년 넘게 사랑받은 원조 로바타야키! 긴 주걱으로 구운 해산물·꼬치를 건네주는 활기찬 분위기 (균일가 메뉴 다수)",
+                        mapQuery: "Robatayaki Isaribi Umeda"
+                    }
+                ]
+            },
+            3: {
+                date: "1월 11일 (DAY 3)",
+                title: "일본 3대 명탕 아리마 온천마을 힐링 투어",
+                subtitle: "금탕·은탕 온천욕과 고즈넉한 온천마을 산책, 저녁엔 난바/신사이바시 이자카야",
+                events: [
+                    {
+                        time: "09:30",
+                        type: "이동",
+                        badgeColor: "bg-sky-100 text-sky-700",
+                        title: "오사카 → 아리마 온천마을 이동",
+                        desc: "난바(OCAT) 또는 우메다(한큐 버스터미널)에서 '아리마 온천행 직통 고속버스' 탑승 추천 (환승 없이 약 55~65분 소요, 사전 예매 권장)",
+                        mapQuery: "Arima Onsen"
+                    },
+                    {
+                        time: "11:00",
+                        type: "온천욕",
+                        badgeColor: "bg-teal-100 text-teal-700",
+                        title: "아리마 온천 '킨노유(금탕)' & '긴노유(은탕)' 온천욕",
+                        desc: "철분이 풍부한 붉은빛 금탕과 탄산천인 은탕에서 여행의 피로 풀기 (또는 다이코노유 온천 테마파크 이용 시 찜질방·노천탕 한 번에 해결)",
+                        mapQuery: "Arima Onsen Kin no Yu"
+                    },
+                    {
+                        time: "13:00",
+                        type: "점심 추천",
+                        badgeColor: "bg-orange-100 text-orange-700",
+                        title: "추천 점심: 쿠츠로기야 (Kutsurogiya) 가마메시",
+                        desc: "고택을 개조한 정갈한 솥밥 전문점! 도미·송이버섯·문어 솥밥 등 부모님 입맛에 딱 맞는 건강한 한 끼 (웨이팅 시 인근 '도산인' 소바 추천)",
+                        mapQuery: "Kutsurogiya Arima Onsen"
+                    },
+                    {
+                        time: "14:30",
+                        type: "관광/간식",
+                        badgeColor: "bg-emerald-100 text-emerald-700",
+                        title: "유모토자카 거리 산책 & 명물 간식 투어",
+                        desc: "아기자기한 상점가 구경하며 아리마 사이다, 갓 구운 탄산센베이(미츠모리 본점), 다케나카 고기집 고로케 맛보기",
+                        mapQuery: "Yumotozaka Arima Onsen"
+                    },
+                    {
+                        time: "17:30",
+                        type: "이동",
+                        badgeColor: "bg-sky-100 text-sky-700",
+                        title: "아리마 온천 출발 → 오사카 난바/우메다 복귀",
+                        desc: "고속버스 탑승 후 오사카 시내로 복귀하여 숙소에서 잠시 휴식",
+                        mapQuery: "Namba OCAT Osaka"
+                    },
+                    {
+                        time: "19:30",
+                        type: "저녁 추천",
+                        badgeColor: "bg-orange-100 text-orange-700",
+                        title: "추천 저녁: 하리쥬 (Harijyu) 스키야키 또는 츠루동탄 우동",
+                        desc: "• 하리쥬 도톤보리점: 100년 전통의 흑모 와규 스키야키/샤브샤브 (부모님 효도 식사로 최고)\n• 대안: 세숫대야 크기의 명품 우동 '츠루동탄 소에몬초점'",
+                        mapQuery: "Harijyu Dotonbori"
+                    },
+                    {
+                        time: "21:15",
+                        type: "이자카야 추천",
+                        badgeColor: "bg-rose-100 text-rose-700",
+                        title: "추천 이자카야: 호젠지 요코초 골목 & 야키토리 난반테이",
+                        desc: "이끼 낀 부동명왕상이 있는 고즈넉한 돌길 '호젠지 요코초' 산책 후 인근 숯불 야키토리(닭꼬치) 전문점에서 사케·생맥주 한 잔",
+                        mapQuery: "Hozenji Yokocho Osaka"
+                    }
+                ]
+            },
+            4: {
+                date: "1월 12일 (DAY 4)",
+                title: "나라 사슴공원 힐링 산책 & 귀국",
+                subtitle: "체크아웃 후 짐 보관 → 긴테츠선으로 나라 사슴공원 · 동대사 관광 → 간사이공항 귀국",
+                events: [
+                    {
+                        time: "09:30",
+                        type: "준비/이동",
+                        badgeColor: "bg-sky-100 text-sky-700",
+                        title: "체크아웃 및 짐 보관 → 긴테츠 나라선 탑승",
+                        desc: "긴테츠 난바역 코인락커에 캐리어 보관 후 '긴테츠 나라선 쾌속급행' 탑승 (환승 없이 35분 만에 긴테츠나라역 도착)",
+                        mapQuery: "Kintetsu-Nara Station"
+                    },
+                    {
+                        time: "10:30",
+                        type: "관광",
+                        badgeColor: "bg-emerald-100 text-emerald-700",
+                        title: "나라 사슴공원 & 도다이지(동대사)",
+                        desc: "사슴 센베이 주며 가족 사진 남기기, 세계 최대 목조건축물 도다이지 대불전 관람 (평지 위주라 부모님도 걷기 편안함)",
+                        mapQuery: "Nara Park"
+                    },
+                    {
+                        time: "12:30",
+                        type: "점심 추천",
+                        badgeColor: "bg-orange-100 text-orange-700",
+                        title: "추천 점심: 에도가와 (Edogawa) 나라마치점 장어덮밥",
+                        desc: "전통 가옥 분위기에서 즐기는 부드러운 히츠마부시(장어덮밥) 정식! 마지막 날 기력 보충에 제격 (대안: 카마메시 시즈카)",
+                        mapQuery: "Edogawa Naramachi"
+                    },
+                    {
+                        time: "14:00",
+                        type: "간식/쇼핑",
+                        badgeColor: "bg-purple-100 text-purple-700",
+                        title: "나카타니도 쑥떡 & 히가시무키 상점가 구경",
+                        desc: "초고속 떡메치기로 유명한 나카타니도에서 갓 만든 쫄깃한 쑥떡 맛보고, 다이부츠 푸딩 구매 후 난바로 복귀",
+                        mapQuery: "Nakatanidou Nara"
+                    },
+                    {
+                        time: "16:00",
+                        type: "이동/저녁",
+                        badgeColor: "bg-amber-100 text-amber-800",
+                        title: "난바역 짐 회수 → 간사이공항 이동 및 공항 내 저녁 식사",
+                        desc: "16:00경 난바역에서 라피트 탑승(16:40경 공항 도착 권장). 수속 후 공항 내 맛집(카무쿠라 라멘, 551 호라이 만두, 돈카츠 등)에서 간편 저녁",
+                        mapQuery: "Kansai International Airport"
+                    },
+                    {
+                        time: "19:20 - 20:55",
+                        type: "귀국",
+                        badgeColor: "bg-sky-100 text-sky-700",
+                        title: "간사이공항 출발 → 대구국제공항 도착",
+                        desc: "면세점 마지막 쇼핑 후 탑승, 대구 도착 및 귀가!",
+                        mapQuery: "Daegu International Airport"
+                    }
+                ]
+            }
+        };
+
+        // ==========================================
+        // 2. 상태 관리 (LocalStorage 연동)
+        // ==========================================
+        let currentDay = 1;
+
+        const defaultChecklist = [
+            { id: 1, category: "필수서류", text: "여권 (유효기간 6개월 이상 확인, 4인 전원)", checked: true },
+            { id: 2, category: "필수서류", text: "비짓재팬웹(Visit Japan Web) 4인 등록 및 QR캡처", checked: false },
+            { id: 3, category: "필수서류", text: "항공권 E-티켓 & Cu 도톤보리 NO.2 바우처 출력", checked: false },
+            { id: 4, category: "필수서류", text: "엔화 현금 (소액권 위주) & 트래블월렛/트래블로그 카드", checked: false },
+            { id: 5, category: "의류/온천", text: "경량 패딩 및 따뜻한 외투 (1월 아리마 온천은 쌀쌀함)", checked: false },
+            { id: 6, category: "의류/온천", text: "편한 운동화 (우메다·나라 도보 이동 대비)", checked: false },
+            { id: 7, category: "의류/온천", text: "세면도구 및 개인 화장품, 머리끈 (온천욕 필수)", checked: false },
+            { id: 8, category: "전자/상비약", text: "110V 돼지코 어댑터 (2~3개) & 멀티탭", checked: false },
+            { id: 9, category: "전자/상비약", text: "일본 eSIM 또는 포켓와이파이 예약", checked: false },
+            { id: 10, category: "전자/상비약", text: "상비약 (소화제, 감기약, 진통제, 밴드, 핫팩)", checked: false }
+        ];
+
+        const defaultBudget = [
+            { id: 101, day: "사전예약", cat: "교통/패스", title: "간사이공항↔난바 라피트 왕복 (4인)", amount: 9600 },
+            { id: 102, day: "DAY 1", cat: "식비/이자카야", title: "Showa Romance Sakaba 저녁 (4인)", amount: 12000 },
+            { id: 103, day: "DAY 2", cat: "관광/온천", title: "우메다 공중정원 입장권 (4인)", amount: 8000 },
+            { id: 104, day: "DAY 2", cat: "식비/이자카야", title: "우메다 점심(토요테이) + 저녁/이자카야", amount: 22000 },
+            { id: 105, day: "DAY 3", cat: "교통/패스", title: "오사카↔아리마 온천 고속버스 왕복 (4인)", amount: 11200 },
+            { id: 106, day: "DAY 3", cat: "관광/온천", title: "아리마 금탕·은탕 온천 입욕료 (4인)", amount: 4800 },
+            { id: 107, day: "DAY 3", cat: "식비/이자카야", title: "아리마 점심 + 하리쥬 저녁 + 이자카야", amount: 30000 },
+            { id: 108, day: "DAY 4", cat: "교통/패스", title: "난바↔긴테츠나라 왕복 + 코인락커 (4인)", amount: 6200 },
+            { id: 109, day: "DAY 4", cat: "식비/이자카야", title: "나라 점심(장어덮밥) + 공항 저녁 (4인)", amount: 18000 }
+        ];
+
+        let checklistItems = JSON.parse(localStorage.getItem('osaka_checklist')) || defaultChecklist;
+        let budgetItems = JSON.parse(localStorage.getItem('osaka_budget')) || defaultBudget;
+        let exchangeRate = Number(localStorage.getItem('osaka_rate')) || 910;
+
+        // ==========================================
+        // 3. 페이지 전환 및 렌더링 함수
+        // ==========================================
+        function switchPage(pageId) {
+            // 모든 섹션 숨김
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`page-${pageId}`).classList.remove('hidden');
+
+            // 네비게이션 버튼 스타일 업데이트
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-brand-600', 'shadow-sm', 'font-bold');
+                btn.classList.add('text-slate-600', 'font-semibold');
+            });
+            const activeBtn = document.getElementById(`nav-${pageId}`);
+            activeBtn.classList.add('bg-white', 'text-brand-600', 'shadow-sm', 'font-bold');
+            activeBtn.classList.remove('text-slate-600', 'font-semibold');
+
+            if (pageId === 'checklist') renderChecklist();
+            if (pageId === 'budget') renderBudget();
+            lucide.createIcons();
+        }
+
+        // 일차 선택 및 타임라인 렌더링
+        function selectDay(day) {
+            currentDay = day;
+            // 버튼 활성화 처리
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`day-btn-${i}`);
+                if (i === day) {
+                    btn.className = "day-tab flex-1 min-w-[76px] py-2.5 px-3 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-700 font-bold text-center transition shadow-xs";
+                } else {
+                    btn.className = "day-tab flex-1 min-w-[76px] py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 font-semibold text-center hover:bg-slate-50 transition";
+                }
+            }
+
+            const data = itineraryData[day];
+            const container = document.getElementById('itinerary-content');
+
+            let html = `
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-brand-600 uppercase tracking-wider">${data.date}</span>
+                        <span class="text-[11px] text-slate-400">총 ${data.events.length}개 코스</span>
+                    </div>
+                    <h2 class="text-lg font-extrabold text-slate-900 mt-1">${data.title}</h2>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">${data.subtitle}</p>
+                </div>
+                <div class="relative pl-4 border-l-2 border-slate-200 space-y-4 ml-2">
+            `;
+
+            data.events.forEach(ev => {
+                const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.mapQuery)}`;
+                html += `
+                    <div class="relative bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs hover:border-brand-200 transition">
+                        <!-- 타임라인 도트 -->
+                        <span class="absolute -left-[23px] top-5 w-3 h-3 rounded-full bg-brand-500 ring-4 ring-white"></span>
+                        
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-bold text-slate-500 font-mono">${ev.time}</span>
+                                <span class="px-2 py-0.5 text-[11px] font-bold rounded-md ${ev.badgeColor}">${ev.type}</span>
+                            </div>
+                            <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer" 
+                               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold transition border border-blue-200/60">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-600"></i>
+                                <span>구글 맵</span>
+                            </a>
+                        </div>
+                        
+                        <h3 class="text-base font-bold text-slate-900 leading-snug">${ev.title}</h3>
+                        <p class="text-xs text-slate-600 mt-1.5 whitespace-pre-line leading-relaxed">${ev.desc}</p>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 4. 체크리스트 로직
+        // ==========================================
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            const categories = ["필수서류", "의류/온천", "전자/상비약", "기타"];
+            
+            // 진행률 계산
+            const total = checklistItems.length;
+            const checkedCount = checklistItems.filter(i => i.checked).length;
+            const percent = total === 0 ? 0 : Math.round((checkedCount / total) * 100);
+            
+            document.getElementById('checklist-progress-text').textContent = `${percent}% (${checkedCount}/${total})`;
+            document.getElementById('checklist-progress-bar').style.width = `${percent}%`;
+
+            let html = '';
+            categories.forEach(cat => {
+                const items = checklistItems.filter(i => i.category === cat);
+                if (items.length === 0) return;
+
+                html += `
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                        <div class="bg-slate-50 px-4 py-2.5 border-b border-slate-100 flex justify-between items-center">
+                            <span class="text-xs font-extrabold text-slate-700">${cat}</span>
+                            <span class="text-[11px] text-slate-400 font-medium">${items.filter(i=>i.checked).length}/${items.length} 완료</span>
+                        </div>
+                        <div class="divide-y divide-slate-100">
+                `;
+
+                items.forEach(item => {
+                    html += `
+                        <div class="flex items-center justify-between px-4 py-3 hover:bg-slate-50/70 transition">
+                            <label class="flex items-center gap-3 flex-1 cursor-pointer select-none">
+                                <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleChecklist(${item.id})" 
+                                       class="w-4 h-4 accent-brand-600 rounded cursor-pointer">
+                                <span class="text-sm ${item.checked ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${item.text}</span>
+                            </label>
+                            <button onclick="deleteChecklist(${item.id})" class="text-slate-300 hover:text-rose-500 p-1 transition" title="삭제">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+
+                html += `</div></div>`;
+            });
+
+            container.innerHTML = html;
+            localStorage.setItem('osaka_checklist', JSON.stringify(checklistItems));
+            lucide.createIcons();
+        }
+
+        function toggleChecklist(id) {
+            checklistItems = checklistItems.map(item => item.id === id ? { ...item, checked: !item.checked } : item);
+            renderChecklist();
+        }
+
+        function addChecklistItem(e) {
+            e.preventDefault();
+            const cat = document.getElementById('new-item-category').value;
+            const input = document.getElementById('new-item-text');
+            const text = input.value.trim();
+            if (!text) return;
+
+            checklistItems.push({
+                id: Date.now(),
+                category: cat,
+                text: text,
+                checked: false
+            });
+            input.value = '';
+            renderChecklist();
+        }
+
+        function deleteChecklist(id) {
+            checklistItems = checklistItems.filter(item => item.id !== id);
+            renderChecklist();
+        }
+
+        // ==========================================
+        // 5. 예산 관리 로직
+        // ==========================================
+        function renderBudget() {
+            document.getElementById('exchange-rate').value = exchangeRate;
+            const listContainer = document.getElementById('budget-list');
+
+            let totalJpy = 0;
+            let html = '';
+
+            if (budgetItems.length === 0) {
+                html = `<div class="text-center py-8 text-xs text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">등록된 지출 내역이 없습니다.</div>`;
+            } else {
+                budgetItems.forEach(item => {
+                    totalJpy += Number(item.amount);
+                    const krw = Math.round((item.amount / 100) * exchangeRate);
+                    html += `
+                        <div class="flex items-center justify-between bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-1.5">
+                <button onclick="downloadHtmlFile()" class="flex items-center gap-1 px-2.5 py-2 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 text-xs font-bold transition" title="index.html 파일로 다운로드">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">HTML 저장</span>
+                </button>
+                <button onclick="openInfoModal()" class="p-2.5 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-600 transition" title="항공 및 숙소 정보">
+                    <i data-lucide="plane" class="w-5 h-5 text-brand-500"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 메인 3개 페이지 네비게이션 탭 -->
+                                    <i data-lucide="x-circle" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            const totalKrw = Math.round((totalJpy / 100) * exchangeRate);
+            const perPersonJpy = Math.round(totalJpy / 4);
+            const perPersonKrw = Math.round(totalKrw / 4);
+
+            document.getElementById('total-jpy').textContent = `¥${totalJpy.toLocaleString()}`;
+            document.getElementById('total-krw').textContent = `${totalKrw.toLocaleString()}원`;
+            document.getElementById('per-person-krw').textContent = `${perPersonKrw.toLocaleString()}원 (¥${perPersonJpy.toLocaleString()})`;
+
+            listContainer.innerHTML = html;
+            localStorage.setItem('osaka_budget', JSON.stringify(budgetItems));
+            lucide.createIcons();
+        }
+
+        function addBudgetItem(e) {
+            e.preventDefault();
+            const day = document.getElementById('budget-day').value;
+            const cat = document.getElementById('budget-cat').value;
+            const amount = Number(document.getElementById('budget-amount').value);
+            const title = document.getElementById('budget-title').value.trim();
+
+            if (!title || amount <= 0) return;
+
+            budgetItems.unshift({
+                id: Date.now(),
+                day,
+                cat,
+                title,
+                amount
+            });
+
+            document.getElementById('budget-amount').value = '';
+            document.getElementById('budget-title').value = '';
+            renderBudget();
+        }
+
+        function deleteBudgetItem(id) {
+            budgetItems = budgetItems.filter(item => item.id !== id);
+            renderBudget();
+        }
+
+        function updateExchangeRate(val) {
+            const rate = Number(val);
+            if (rate > 0) {
+                exchangeRate = rate;
+                localStorage.setItem('osaka_rate', exchangeRate);
+                renderBudget();
+            }
+        }
+
+        function resetDefaultBudget() {
+            budgetItems = [...defaultBudget];
+            renderBudget();
+        }
+
+        // ==========================================
+        // 6. 모달 및 초기화
+        // ==========================================
+        function openInfoModal() {
+            const modal = document.getElementById('info-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInfoModal() {
+            const modal = document.getElementById('info-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==========================================
+        // 7. index.html 단일 파일 다운로드 기능
+        // ==========================================
+        function downloadHtmlFile() {
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectDay(1);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
